@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>AG Media Studio Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-white p-6">
+    <div class="max-w-md mx-auto space-y-6">
+        <h1 class="text-xl font-black text-center text-red-500 uppercase">Configuration Studio</h1>
+        
+        <div class="bg-gray-900 p-5 rounded-2xl border border-gray-800 space-y-4">
+            <div>
+                <label class="text-[10px] text-gray-400">1. UPLOAD TON TEMPLATE (Fond + Logo)</label>
+                <input type="file" id="tpl" class="w-full mt-1 bg-black p-2 rounded">
+            </div>
+            <div>
+                <label class="text-[10px] text-gray-400">2. UPLOAD TON OUTRO</label>
+                <input type="file" id="out" class="w-full mt-1 bg-black p-2 rounded">
+            </div>
+            <input type="password" id="key" placeholder="Clé API Gemini" class="w-full bg-black p-2 rounded">
+        </div>
+
+        <button onclick="process()" class="w-full bg-red-600 py-4 rounded-xl font-bold">GÉNÉRER LE VISUEL</button>
+        <canvas id="output" class="w-full rounded-xl hidden"></canvas>
+    </div>
+
+    <script>
+        // Gestion générique pour charger n'importe quelle image
+        function getBase64(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function process() {
+            const canvas = document.getElementById('output');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 1080; canvas.height = 1920;
+
+            // 1. Charger le template uploadé
+            const tplFile = document.getElementById('tpl').files[0];
+            const tplImg = new Image();
+            tplImg.src = await getBase64(tplFile);
+            
+            tplImg.onload = () => {
+                ctx.drawImage(tplImg, 0, 0, 1080, 1920);
+                
+                // 2. ICI : Appel API Gemini (Vision) pour obtenir le texte
+                // 3. ICI : Dessin du texte IA (ctx.fillText)
+                // 4. Charger et dessiner l'Outro
+                canvas.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
+
